@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicamentos por Presentación</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Medicamentos — Presentación: {{ presentacion }}</h1>
+        {% if medicamentos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Presentación</th>
+                    <th>Stock</th>
+                    <th>Valor Unitario</th>
+                    <th>Valor Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for med in medicamentos %}
+                <tr>
+                    <td>{{ med.codigo }}</td>
+                    <td>{{ med.nombre }}</td>
+                    <td>{{ med.presentacion }}</td>
+                    <td>{{ med.cantidad }} uds</td>
+                    <td>${{ "{:,.0f}".format(med.valor_unitario) }}</td>
+                    <td>${{ "{:,.0f}".format(med.cantidad * med.valor_unitario) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No hay medicamentos con esta presentación.</p>
+        {% endif %}
+        <br>
+        <a href="/">← Volver al inventario</a>
+    </div>
+</body>
+</html>

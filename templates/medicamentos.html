@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario Farmacia</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        {% if busqueda %}
+            <h1>Resultados para: "{{ busqueda }}"</h1>
+        {% else %}
+            <h1>Inventario de Medicamentos</h1>
+        {% endif %}
+ 
+        {% if medicamentos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Presentación</th>
+                    <th>Concentración</th>
+                    <th>N° Lote</th>
+                    <th>Vencimiento</th>
+                    <th>Stock</th>
+                    <th>Valor Unit.</th>
+                    <th>Valor Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for med in medicamentos %}
+                <tr>
+                    <td>{{ med.codigo }}</td>
+                    <td>{{ med.nombre }}</td>
+                    <td>{{ med.presentacion }}</td>
+                    <td>{{ med.concentracion }}</td>
+                    <td>{{ med.numero_lote }}</td>
+                    <td>{{ med.fecha_vencimiento }}</td>
+                    <td>{{ med.cantidad }} uds</td>
+                    <td>${{ "{:,.0f}".format(med.valor_unitario) }}</td>
+                    <td>${{ "{:,.0f}".format(med.cantidad * med.valor_unitario) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No hay medicamentos registrados.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

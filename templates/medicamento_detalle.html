@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Medicamento</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Detalle del Medicamento</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Presentación</th>
+                    <th>Concentración</th>
+                    <th>N° Lote</th>
+                    <th>Vencimiento</th>
+                    <th>Stock</th>
+                    <th>Valor Unitario</th>
+                    <th>Valor Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ medicamento.codigo }}</td>
+                    <td>{{ medicamento.nombre }}</td>
+                    <td>{{ medicamento.presentacion }}</td>
+                    <td>{{ medicamento.concentracion }}</td>
+                    <td>{{ medicamento.numero_lote }}</td>
+                    <td>{{ medicamento.fecha_vencimiento }}</td>
+                    <td>{{ medicamento.cantidad }} uds</td>
+                    <td>${{ "{:,.0f}".format(medicamento.valor_unitario) }}</td>
+                    <td>${{ "{:,.0f}".format(medicamento.cantidad * medicamento.valor_unitario) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <a href="/">← Volver al inventario</a>
+    </div>
+</body>
+</html>
